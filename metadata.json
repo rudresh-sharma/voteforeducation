@@ -1,0 +1,6 @@
+{
+  "name": "Educational Accountability Platform",
+  "description": "Civic engagement platform demanding independent inquiry into exam paper leaks and education system failures.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
