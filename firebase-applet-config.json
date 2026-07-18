@@ -1,11 +1,11 @@
 {
-  "projectId": "upheld-card-p07pf",
-  "appId": "1:606445805951:web:e6cbe60c45121c1bc63a4a",
-  "apiKey": "AIzaSyDg8BssJeHM6GOK3qIQ-9soPMzXiVmmopQ",
-  "authDomain": "upheld-card-p07pf.firebaseapp.com",
-  "storageBucket": "upheld-card-p07pf.firebasestorage.app",
-  "messagingSenderId": "606445805951",
+  "projectId": "voteforeducation-877aa",
+  "appId": "1:813802860523:web:6cf9b132c54c5896f8b3ae",
+  "apiKey": "AIzaSyBGiMWLGs5KkxZvmlOzMi0l28xrgRNxsBY",
+  "authDomain": "voteforeducation-877aa.firebaseapp.com",
+  "storageBucket": "voteforeducation-877aa.firebasestorage.app",
+  "messagingSenderId": "813802860523",
   "measurementId": "",
-  "oAuthClientId": "606445805951-7048s965e6dc9ok9pq758go58ogd9j5l.apps.googleusercontent.com",
-  "recaptchaSiteKey": ""
+  "oAuthClientId": "",
+  "recaptchaSiteKey": "6LetxFktAAAAAIikQrLv__pnUAuddg5TqDA4TGxt"
 }

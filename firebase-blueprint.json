@@ -1,0 +1,97 @@
+{
+  "entities": {
+    "Counter": {
+      "title": "Counter",
+      "description": "Atomic counts for the vote categories",
+      "type": "object",
+      "properties": {
+        "yes": {
+          "type": "integer",
+          "description": "Number of yes votes"
+        },
+        "no": {
+          "type": "integer",
+          "description": "Number of no votes"
+        },
+        "undecided": {
+          "type": "integer",
+          "description": "Number of undecided votes"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "The last time the counter was updated"
+        }
+      },
+      "required": ["yes", "no", "undecided", "updatedAt"]
+    },
+    "Testimonial": {
+      "title": "Testimonial",
+      "description": "A testimonial story submitted by a user",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "maxLength": 100,
+          "description": "Name or pseudonym of the author"
+        },
+        "story": {
+          "type": "string",
+          "maxLength": 2000,
+          "description": "Testimonial text or personal story"
+        },
+        "location": {
+          "type": "string",
+          "maxLength": 100,
+          "description": "Location of the author (e.g. City/State)"
+        },
+        "approved": {
+          "type": "boolean",
+          "description": "Whether the testimonial is approved for public display by an admin"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "When the testimonial was submitted"
+        }
+      },
+      "required": ["name", "story", "approved", "createdAt"]
+    },
+    "VoteRecord": {
+      "title": "VoteRecord",
+      "description": "Record of a unique vote cast by a user to prevent duplicate voting",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "The unique anonymous user ID of the voter"
+        },
+        "choice": {
+          "type": "string",
+          "enum": ["yes", "no", "undecided"],
+          "description": "The choice selected by the user"
+        },
+        "votedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "When the vote was cast"
+        }
+      },
+      "required": ["userId", "choice", "votedAt"]
+    }
+  },
+  "firestore": {
+    "counters/{counterId}": {
+      "schema": "Counter",
+      "description": "A collection containing global atomic counters"
+    },
+    "stories/{storyId}": {
+      "schema": "Testimonial",
+      "description": "A collection containing user submitted stories"
+    },
+    "votes/{voteId}": {
+      "schema": "VoteRecord",
+      "description": "A collection storing individual voter records to enforce one-vote-per-user"
+    }
+  }
+}

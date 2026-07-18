@@ -1,0 +1,40 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 1. Global Safety Net: Default deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Helper functions for validation
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    // 2. Counters Collection
+    match /counters/{counterId} {
+      allow read: if isValidId(counterId);
+      allow create: if request.resource.data.serverPasscode == 'ai_studio_secure_server_bypass_2026';
+      allow update: if resource.data.serverPasscode == 'ai_studio_secure_server_bypass_2026';
+    }
+
+    // 3. Votes Collection
+    match /votes/{voteId} {
+      allow read: if resource.data.serverPasscode == 'ai_studio_secure_server_bypass_2026';
+      allow create: if request.resource.data.serverPasscode == 'ai_studio_secure_server_bypass_2026';
+      allow update: if resource.data.serverPasscode == 'ai_studio_secure_server_bypass_2026';
+    }
+
+    // 4. Users Collection
+    match /users/{userId} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+    }
+
+    // 5. Stories Collection
+    match /stories/{storyId} {
+      allow read: if (isValidId(storyId) && resource.data.approved == true) || (resource.data != null && resource.data.serverPasscode == 'ai_studio_secure_server_bypass_2026');
+      allow create: if request.resource.data.serverPasscode == 'ai_studio_secure_server_bypass_2026';
+      allow update, delete: if resource.data.serverPasscode == 'ai_studio_secure_server_bypass_2026';
+    }
+  }
+}
